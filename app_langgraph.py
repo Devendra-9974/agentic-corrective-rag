@@ -63,7 +63,10 @@ def index_multiple_pdfs(uploaded_files):
     if not all_chunks:
         return None, 0
 
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(
+        model="models/gemini-embedding-001",
+        task_type="retrieval_query"
+    )
 
     vectorstore = None
     last_err = None
