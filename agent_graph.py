@@ -2,7 +2,7 @@ import operator
 from typing import Annotated, List, TypedDict, Literal
 from pydantic import BaseModel, Field
 from langchain_core.documents import Document
-from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
+from langchain_core.messages import BaseMessage, AIMessage
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -35,7 +35,7 @@ def build_rag_graph(retriever):
     # --- NODE 1: Contextualize Follow-up Question ---
     def contextualize_node(state: GraphState):
         question = state["question"]
-        history = state.get("messages", [])[:-1]  # Exclude current message
+        history = state.get("messages", [])[:-1]
 
         if not history:
             return {
@@ -170,7 +170,7 @@ def build_rag_graph(retriever):
             "fallback": "fallback"
         }
     )
-    workflow.add_edge("transform_query", "retrieve")  # Cyclic self-correction loop
+    workflow.add_edge("transform_query", "retrieve")
     workflow.add_edge("generate", END)
     workflow.add_edge("fallback", END)
 
