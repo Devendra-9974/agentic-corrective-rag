@@ -170,14 +170,14 @@ if prompt := st.chat_input("Ask across your documents (supports follow-up questi
                         last_error = e
                         time.sleep(2 * (attempt + 1))
 
-                if result is None:
+               if result is None:
                     st.error(
                         f"Gemini API is temporarily overloaded or unavailable. Please try asking again in a few seconds.\n\n"
                         f"Details: `{type(last_error).__name__}`"
                     )
                     st.stop()
 
-               answer = result["messages"][-1].content
+                answer = result["messages"][-1].content
                 full_trace = result.get("trace", [])
                 turn_trace = full_trace[prev_trace_len:]
                 docs = result.get("documents", [])
