@@ -1,3 +1,4 @@
+﻿import time
 import operator
 from typing import Annotated, List, TypedDict, Literal
 from pydantic import BaseModel, Field
@@ -29,7 +30,7 @@ class GradeDocuments(BaseModel):
 
 
 def build_rag_graph(retriever):
-    llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
+    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
     structured_grader = llm.with_structured_output(GradeDocuments)
 
     # --- NODE 1: Contextualize Follow-up Question ---
@@ -79,6 +80,7 @@ def build_rag_graph(retriever):
 
         filtered_docs = []
         for doc in docs:
+            time.sleep(0.4)
             score = grader_chain.invoke({"question": question, "document": doc.page_content})
             if score.binary_score == "yes":
                 filtered_docs.append(doc)
