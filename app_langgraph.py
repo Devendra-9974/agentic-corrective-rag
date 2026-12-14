@@ -179,4 +179,4 @@ if prompt := st.chat_input("Ask across your documents (supports follow-up questi
 
                 answer = result["messages"][-1].content
                 full_trace = result.get("trace", [])
-                turn_trace = full_trace[prev
+turn_trace = full_trace[prev_trace_len:]
