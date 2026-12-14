@@ -109,7 +109,7 @@ with st.sidebar:
                         st.session_state.thread_id = str(uuid.uuid4())
                         st.success(f"Indexed {len(current_names)} PDF(s) ({total_chunks} chunks)")
                 except Exception as e:
-                    st.error(f"Failed to index PDFs due to a temporary API error. Please try again.\n\nDetails: `{type(e).__name__}`")
+                    st.error(f"Failed to index PDFs ({type(e).__name__}): `{e}`")
 
     st.divider()
     st.markdown(f"**Active Session Thread:** `{st.session_state.thread_id[:8]}`")
@@ -164,11 +164,8 @@ if prompt := st.chat_input("Ask across your documents (supports follow-up questi
                         last_error = e
                         time.sleep(2 * (attempt + 1))
 
-               if result is None:
-                    st.error(
-                        f"Gemini API error ({type(last_error).__name__}):\n\n"
-                        f"`{last_error}`"
-                    )
+                if result is None:
+                    st.error(f"Gemini API error ({type(last_error).__name__}):\n\n`{last_error}`")
                     st.stop()
 
                 answer = result["messages"][-1].content
